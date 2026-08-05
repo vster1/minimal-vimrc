@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Pre-commit checks: trailing whitespace and tab-indented YAML.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+status=0
+files="$(git -C "$ROOT" diff --cached --name-only --diff-filter=ACM)"
+
+check_trailing_whitespace() {
+  local file="$1"
+  if grep -nE ' +$' "$ROOT/$file" >/dev/null 2>&1; then
+    printf 'trailing whitespace: %s\n' "$file" >&2
+    return 1
+  fi
+  return 0
+}
+
+check_yaml_indent() {
+  local file="$1"
+  case "$file" in
+    *.yml|*.yaml) ;;
+    *) return 0 ;;
+  esac
+  if awk '/^\t/ { found = 1 } END { exit !found }' "$ROOT/$file"; then
+    printf 'tab indent in yaml: %s\n' "$file" >&2
+    return 1
+  fi
+  return 0
+}
+
+while IFS= read -r file; do
+  [ -n "$file" ] || continue
+  [ -f "$ROOT/$file" ] || continue
+  check_trailing_whitespace "$file" || status=1
+  check_yaml_indent "$file" || status=1
+done <<< "$files"
+
+if [ "$status" -ne 0 ]; then
+  printf 'pre-commit checks failed\n' >&2
+fi
+exit "$status"

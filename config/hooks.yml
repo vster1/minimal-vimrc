@@ -1,0 +1,25 @@
+# Hook plan read by install.sh and scripts/check.sh.
+version: 1
+
+hooks:
+  pre-commit:
+    enabled: true
+    source: hooks/pre-commit
+    checks:
+      - trailing-whitespace
+      - tabs-in-yaml
+  pre-push:
+    enabled: false
+
+vimrc:
+  link: .vimrc
+  backup: ~/.vimrc.bak
+  runtime_dirs:
+    - ~/.vim/backup
+    - ~/.vim/undo
+
+editor:
+  shiftwidth: 4
+  yaml_shiftwidth: 2
+  shell_shiftwidth: 2
+  expandtab: true
