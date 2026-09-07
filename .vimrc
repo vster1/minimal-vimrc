@@ -47,7 +47,7 @@ set sidescrolloff=5
 
 " Whitespace visibility
 set list
-set listchars=tab:>- ,trail:-,extends:>,precedes:<
+set listchars=tab:>-,trail:-,extends:>,precedes:<
 
 " Key mappings
 let mapleader = ","
@@ -55,6 +55,16 @@ nnoremap <leader>w :write<CR>
 nnoremap <leader>q :quit<CR>
 nnoremap <leader>h :nohlsearch<CR>
 nnoremap <leader>n :set number! relativenumber!<CR>
+
+" Per-filetype indentation
+if has("autocmd")
+  augroup minimal_indent
+    autocmd!
+    autocmd FileType yaml setlocal shiftwidth=2 softtabstop=2 tabstop=2
+    autocmd FileType sh,bash setlocal shiftwidth=2 softtabstop=2 tabstop=2
+    autocmd FileType make setlocal noexpandtab
+  augroup END
+endif
 
 " Restore the cursor where it was last time
 if has("autocmd")
