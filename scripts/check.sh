@@ -62,7 +62,7 @@ PY
 
 check_vimrc() {
   local file="$ROOT/.vimrc" setting
-  for setting in "set number" "set autoindent" "set expandtab" "set shiftwidth=4"; do
+  for setting in "set number" "set relativenumber" "set autoindent" "set expandtab" "set shiftwidth=4"; do
     if grep -qE "^${setting}$" "$file"; then
       pass ".vimrc contains ${setting}"
     else
